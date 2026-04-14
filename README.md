@@ -1,20 +1,25 @@
 # DevTools - Lethal Company Mod
 
-Мод для Lethal Company с инструментами разработки (dev tools).
+[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yourusername/DevTools/blob/master/LICENSE)
+[![GitHub issues](https://img.shields.io/github/issues/yourusername/DevTools.svg)](https://github.com/yourusername/DevTools/issues)
+[![GitHub stars](https://img.shields.io/github/stars/yourusername/DevTools.svg)](https://github.com/yourusername/DevTools/stargazers)
 
-## Функциональность
+Мод для Lethal Company с инструментами разработки (dev tools). Добавляет в-игровое меню с полезными функциями для тестирования и разработки.
 
-- **Бесконечная витальность** - Владелец мода получает неограниченную стамину
-- **God Mode** - Неуязвимость к урону
-- **Спавнить вещи** - Создавать предметы перед собой
+## ✨ Функциональность
 
-## Требования
+- **♾️ Бесконечная витальность** - Владелец мода получает неограниченную стамину
+- **🛡️ God Mode** - Неуязвимость к урону
+- **🎁 Спавнить вещи** - Создавать предметы перед собой
+- **🎮 Удобный интерфейс** - Меню открывается клавишей Home
+
+## 📋 Требования
 
 - Lethal Company (установленная игра)
 - BepInEx 5.x или выше
-- .NET 4.7.2+ для компиляции
+- .NET Framework 4.7.2+ для компиляции
 
-## Установка
+## 🚀 Установка
 
 ### Шаг 1: Установить BepInEx
 
@@ -40,7 +45,7 @@
 3. Скомпилируйте проект (Release)
 4. Скопируйте `DevTools.dll` из `bin\Release\` в папку `BepInEx\plugins\`
 
-## Использование
+## 🎮 Использование
 
 После установки:
 1. Запустите игру
@@ -51,33 +56,69 @@
 4. Нажмите "Spawn Item" для создания предмета
 5. Нажмите Home или "Close" для закрытия меню
 
-## Требования к компиляции
+## 🔧 Требования к компиляции
 
 ### Обновить .csproj файл с правильными путями:
 
 ```xml
+<Reference Include="BepInEx">
+  <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\BepInEx\core\BepInEx.dll</HintPath>
+  <Private>False</Private>
+</Reference>
 <Reference Include="Assembly-CSharp">
-  <HintPath>PATH_TO_GAME\Lethal Company_Data\Managed\Assembly-CSharp.dll</HintPath>
+  <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\Lethal Company_Data\Managed\Assembly-CSharp.dll</HintPath>
+  <Private>False</Private>
 </Reference>
 ```
 
-Найти пути:
-- **Lethal Company DLL**: `C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\Lethal Company_Data\Managed\`
-- **BepInEx DLL**: `BepInEx\core\BepInEx.dll`
+### Как скопировать правильный путь:
 
-## Структура кода
+1. Откройте File Explorer
+2. Перейдите в папку `Lethal Company_Data\Managed\`
+3. Найдите нужный DLL файл
+4. В адресной строке сверху выделите весь путь (Ctrl+L)
+5. Скопируйте путь (Ctrl+C)
+6. Вставьте в `.csproj` файл
 
+## 🔨 Компиляция
+
+После обновления путей:
+
+### Способ 1: Visual Studio
+1. File → Open → DevTools.csproj
+2. Build → Rebuild Solution
+3. DLL появится в `bin\Release\`
+
+### Способ 2: Command Line
+```powershell
+cd C:\Users\newpc\Desktop\mod\DevTools
+msbuild DevTools.csproj /p:Configuration=Release
 ```
-DevTools/
-├── DevToolsPlugin.cs      # Основной класс плагина (BepInEx)
-├── DevToolsUI.cs          # Пользовательский интерфейс
-├── DevToolsFeatures.cs    # Функциональность и Harmony патчи
-├── DevTools.csproj        # Файл проекта
-└── Properties/
-    └── AssemblyInfo.cs    # Информация о сборке
+
+## 📦 Установка скомпилированного мода
+
+1. Найдите `DevTools.dll` в `bin\Release\`
+2. Скопируйте в:
+   ```
+   Lethal Company\BepInEx\plugins\DevTools.dll
+   ```
+3. Запустите игру
+
+## 📋 Отладка
+
+Логи находятся в:
+```
+BepInEx\LogOutput.log
 ```
 
-## Развитие мода
+Там должны быть строки:
+```
+[Info   : DevTools mod loaded!
+[Info   : Harmony patches applied successfully!
+[Info   : DevTools UI initialized!
+```
+
+## 🚀 Развитие мода
 
 ### Добавить новую функцию:
 
@@ -105,17 +146,41 @@ public class MyPatch
 }
 ```
 
-## Отладка
+## 📂 Структура кода
 
-Логи находятся в:
 ```
-BepInEx\LogOutput.log
+DevTools/
+├── DevToolsPlugin.cs      # 🎮 Основной класс плагина (BepInEx)
+├── DevToolsUI.cs          # 🎨 Пользовательский интерфейс
+├── DevToolsFeatures.cs    # ⚡ Функциональность и Harmony патчи
+├── DevTools.csproj        # 🔧 Файл проекта
+└── Properties/
+    └── AssemblyInfo.cs    # ℹ️ Информация о сборке
 ```
 
-## Примечание
+## ⚠️ Примечание
 
 Этот мод предназначен только для тестирования и разработки. Используйте ответственно!
 
-## Автор
+## 📄 Лицензия
 
-DevTools Mod для Lethal Company
+Этот проект распространяется под лицензией MIT. См. файл `LICENSE` для подробностей.
+
+## 🤝 Вклад в проект
+
+1. Fork проект
+2. Создайте feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit изменения (`git commit -m 'Add some AmazingFeature'`)
+4. Push в branch (`git push origin feature/AmazingFeature`)
+5. Откройте Pull Request
+
+## 📞 Поддержка
+
+Если у вас возникли проблемы:
+1. Проверьте `BepInEx\LogOutput.log`
+2. Убедитесь, что пути в `.csproj` корректны
+3. Создайте Issue на GitHub
+
+---
+
+**Удачи с Lethal Company! 🎮**
